@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Premium Travel Blog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255,255,255,0.22), transparent 24%),
+        radial-gradient(circle at bottom right, rgba(125,211,252,0.28), transparent 30%),
+        linear-gradient(135deg, #071a2f 0%, #123a5c 40%, #38bdf8 100%);
+      color: #f2fbff;
+      min-height: 100vh;
+    }
+
+    .page {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.22);
+      box-shadow: 0 0 28px rgba(125,211,252,0.24);
+    }
+
+    .brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #f8fafc;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: 999px;
+      transition: background 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      background: rgba(255,255,255,0.18);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      margin-top: 28px;
+    }
+
+    .hero-card,
+    .feature-card,
+    .blog-card {
+      background: rgba(255,255,255,0.96);
+      color: #2d124e;
+      border-radius: 24px;
+      box-shadow: 0 18px 45px rgba(14, 116, 144, 0.22);
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.7);
+    }
+
+    .hero-card {
+      padding: 30px;
+    }
+
+    .hero-card h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      margin: 0 0 12px;
+      line-height: 1.15;
+      color: #0f4c81;
+    }
+
+    .hero-card p {
+      color: #4b7390;
+      font-size: 1rem;
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 11px 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, #38bdf8, #2563eb);
+      color: white;
+      box-shadow: 0 8px 16px rgba(37, 99, 235, 0.24);
+    }
+
+    .btn-secondary {
+      background: linear-gradient(90deg, #f0f9ff, #dbeafe);
+      color: #0f4c81;
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      min-height: 360px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .stat-box {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      backdrop-filter: blur(8px);
+      box-shadow: inset 0 0 12px rgba(255,255,255,0.08);
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.2rem;
+      margin-bottom: 4px;
+    }
+
+    .content {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      margin-top: 28px;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin: 0 0 16px;
+      color: #111827;
+    }
+
+    .blog-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .blog-card {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      min-height: 180px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .blog-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 50px rgba(0,0,0,0.24);
+    }
+
+    .blog-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .blog-body {
+      padding: 18px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: linear-gradient(90deg, #e0f2fe, #bfdbfe);
+      color: #2563eb;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .blog-body h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+    }
+
+    .blog-body p {
+      margin: 0 0 10px;
+      color: #64748b;
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    .meta {
+      color: #64748b;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .sidebar {
+      display: grid;
+      gap: 16px;
+    }
+
+    .feature-card {
+      padding: 18px;
+      background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+    }
+
+    .feature-card h3 {
+      margin-top: 0;
+      margin-bottom: 10px;
+      color: #111827;
+      font-size: 1rem;
+    }
+
+    .feature-card p, .feature-card li {
+      color: #475569;
+      line-height: 1.7;
+      font-size: 0.95rem;
+    }
+
+    .feature-card ul {
+      padding-left: 18px;
+      margin: 0;
+    }
+
+    @media (max-width: 900px) {
+      .hero, .content {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .blog-card {
+        grid-template-columns: 1fr;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .nav {
+        flex-direction: column;
+        gap: 10px;
+        border-radius: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="nav">
+      <div class="brand">Dreamy Destinations</div>
+      <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="#">Destinations</a>
+        <a href="#">Stories</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div class="hero-card">
+        <h1>From Ooty to Paris, every journey feels special.</h1>
+        <p>Explore the charm of Ooty, the serenity of Kerala, the misty magic of Munnar, and dreamy international escapes like Switzerland, Bali, and Paris.</p>
+        <div class="btn-row">
+          <button class="btn btn-primary">Explore Now</button>
+          <button class="btn btn-secondary">Read Blog</button>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80" alt="Travel destination" />
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat-box"><strong>120+</strong>Destinations</div>
+      <div class="stat-box"><strong>4.9/5</strong>Traveler Rating</div>
+      <div class="stat-box"><strong>24/7</strong>Trip Support</div>
+    </div>
+
+    <div class="content">
+      <div>
+        <h2 class="section-title">Featured Travel Stories</h2>
+        <div class="blog-list">
+          <div class="blog-card">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80" alt="Ooty hills" />
+            <div class="blog-body">
+              <span class="tag">Ooty</span>
+              <h3>Cool air, pine forests, and misty mornings in Ooty</h3>
+              <p>Enjoy garden walks, toy train rides, and cozy hill stays in one of South India’s most charming escapes.</p>
+              <div class="meta">By Maya • 6 min read</div>
+            </div>
+          </div>
+
+          <div class="blog-card">
+            <img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=800&q=80" alt="Kerala backwaters" />
+            <div class="blog-body">
+              <span class="tag">Kerala</span>
+              <h3>Houseboats, sunsets, and backwaters in Kerala</h3>
+              <p>From quiet canals to spicy cuisine and beachside luxury, Kerala offers a perfect blend of peace and beauty.</p>
+              <div class="meta">By Leo • 8 min read</div>
+            </div>
+          </div>
+
+          <div class="blog-card">
+            <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=800&q=80" alt="Munnar tea gardens" />
+            <div class="blog-body">
+              <span class="tag">Munnar</span>
+              <h3>Tea-covered hills and endless views in Munnar</h3>
+              <p>Wake up to rolling green valleys, waterfalls, and serene stays tucked into the hills of Munnar.</p>
+              <div class="meta">By Sara • 5 min read</div>
+            </div>
+          </div>
+
+          <div class="blog-card">
+            <img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=800&q=80" alt="International travel destination" />
+            <div class="blog-body">
+              <span class="tag">International</span>
+              <h3>Paris, Switzerland, and Bali — dream escapes beyond borders</h3>
+              <p>From alpine adventures to romantic city lights and tropical beaches, the world is full of unforgettable journeys.</p>
+              <div class="meta">By Nisha • 7 min read</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar">
+        <div class="feature-card">
+          <h3>Why travelers love us</h3>
+          <ul>
+            <li>Handpicked luxury stays</li>
+            <li>Curated local experiences</li>
+            <li>Seamless planning and support</li>
+          </ul>
+        </div>
+
+        <div class="feature-card">
+          <h3>Popular this month</h3>
+          <p>Ooty hill retreats, Kerala houseboats, Munnar tea escapes, and international trips to Switzerland, Paris, and Bali.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

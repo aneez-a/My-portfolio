@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Velvet Bites | Premium Food Delivery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Pacifico&display=swap" rel="stylesheet" />
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, #2b004d 0%, #6a1b9a 35%, #e040fb 100%);
+            color: #fff;
+        }
+
+        .page {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 20px;
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+        }
+
+        .brand {
+            font-family: 'Pacifico', cursive;
+            font-size: 26px;
+            color: #fff;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links span {
+            background: rgba(255,255,255,0.16);
+            padding: 8px 12px;
+            border-radius: 999px;
+            font-size: 14px;
+        }
+
+        .cart-pill {
+            background: linear-gradient(90deg, #ffb703, #ff7a00);
+            color: #fff;
+            padding: 10px 16px;
+            border-radius: 999px;
+            font-weight: 700;
+            box-shadow: 0 6px 16px rgba(255,122,0,0.35);
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 24px;
+            margin-top: 22px;
+            align-items: center;
+        }
+
+        .hero-card, .cart-card {
+            background: rgba(255,255,255,0.95);
+            color: #2d0b4f;
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 16px 35px rgba(0,0,0,0.22);
+        }
+
+        .hero-card h1 {
+            font-size: 42px;
+            margin: 0 0 10px;
+            line-height: 1.1;
+        }
+
+        .hero-card p {
+            font-size: 16px;
+            color: #6b4f8a;
+            margin-bottom: 18px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 999px;
+            padding: 10px 16px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #8e24aa, #d81b60);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #f5eaff;
+            color: #6a1b9a;
+        }
+
+        .hero-image {
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .tag-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .tag {
+            background: linear-gradient(90deg, #f3e5ff, #ffe0f7);
+            color: #7b1fa2;
+            padding: 7px 12px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: 1.5fr 0.8fr;
+            gap: 24px;
+            margin-top: 24px;
+        }
+
+        .menu-section {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin: 0 0 6px;
+        }
+
+        .section-sub {
+            color: #e9d6ff;
+            margin: 0 0 10px;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .section-block {
+            margin-top: 6px;
+        }
+
+        .food-card {
+            background: rgba(255,255,255,0.96);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 24px rgba(0,0,0,0.18);
+            color: #2d0b4f;
+        }
+
+        .food-card img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .food-info {
+            padding: 14px;
+        }
+
+        .food-name {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .food-info p {
+            margin: 0 0 10px;
+            color: #7a5b98;
+            font-size: 13px;
+        }
+
+        .food-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            color: #d81b60;
+            font-weight: 800;
+        }
+
+        .add-btn {
+            background: linear-gradient(90deg, #7b1fa2, #ec407a);
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 999px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .cart-empty {
+            padding: 10px 0;
+            color: #8e6db3;
+            font-size: 14px;
+        }
+
+        .cart-card {
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+        }
+
+        .cart-card h3 {
+            margin-top: 0;
+            font-size: 22px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 12px;
+            font-weight: 800;
+            font-size: 18px;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            margin-top: 12px;
+            padding: 12px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(90deg, #6a1b9a, #ff5e62);
+            color: white;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        @media (max-width: 900px) {
+            .hero, .content {
+                grid-template-columns: 1fr;
+            }
+
+            .cart-card {
+                position: static;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .hero-card h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="navbar">
+            <div class="brand">Velvet Bites</div>
+            <div class="nav-links">
+                <span>🛵 Free Delivery</span>
+                <span>⭐ 4.8 Rated</span>
+                <span>⏰ 25 min</span>
+            </div>
+            <div class="cart-pill" id="cartCount">🛒 Cart (0)</div>
+        </div>
+
+        <div class="hero">
+            <div class="hero-card">
+                <h1>Premium purple flavors, delivered fast.</h1>
+                <p>Order your favorite gourmet comfort food in a colorful, luxury-style experience inspired by the best food apps.</p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary">Order Now</button>
+                    <button class="btn btn-secondary">View Menu</button>
+                </div>
+                <div class="tag-row">
+                    <span class="tag">✨ Trending</span>
+                    <span class="tag">🍕 Pizza</span>
+                    <span class="tag">🍗 Biryani</span>
+                    <span class="tag">🥤 Juices</span>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=80" alt="Luxury food plating" />
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="menu-section">
+                <h2 class="section-title">Popular Picks</h2>
+                <p class="section-sub">Freshly made and beautifully plated</p>
+
+                <div class="card-grid">
+                    <div class="food-card">
+                        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=80" alt="Pizza" />
+                        <div class="food-info">
+                            <div class="food-name">Cheesy Pizza <span>⭐ 4.9</span></div>
+                            <p>Loaded with mozzarella and rich tomato sauce.</p>
+                            <div class="food-bottom">
+                                <span class="price">₹150</span>
+                                <button class="add-btn" data-name="Cheesy Pizza" data-price="150">+ Add</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="food-card">
+                        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80" alt="Burger" />
+                        <div class="food-info">
+                            <div class="food-name">Royal Burger <span>⭐ 4.8</span></div>
+                            <p>Juicy layers with smoky flavor and crisp texture.</p>
+                            <div class="food-bottom">
+                                <span class="price">₹120</span>
+                                <button class="add-btn" data-name="Royal Burger" data-price="120">+ Add</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="food-card">
+                        <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=700&q=80" alt="Biryani" />
+                        <div class="food-info">
+                            <div class="food-name">Chicken Biryani <span>⭐ 4.9</span></div>
+                            <p>Fragrant rice, tender chicken, and spice perfection.</p>
+                            <div class="food-bottom">
+                                <span class="price">₹180</span>
+                                <button class="add-btn" data-name="Chicken Biryani" data-price="180">+ Add</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="food-card">
+                        <img src="https://images.unsplash.com/photo-1579954115545-a95591f28bfc?auto=format&fit=crop&w=700&q=80" alt="Juice" />
+                        <div class="food-info">
+                            <div class="food-name">Mango Bliss <span>⭐ 4.7</span></div>
+                            <p>Sweet mango delight with a refreshingly cool taste.</p>
+                            <div class="food-bottom">
+                                <span class="price">₹90</span>
+                                <button class="add-btn" data-name="Mango Bliss" data-price="90">+ Add</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="food-card">
+                        <img src="https://images.unsplash.com/photo-1529042410759-befb1204b468?auto=format&fit=crop&w=700&q=80" alt="Paneer Wrap" />
+                        <div class="food-info">
+                            <div class="food-name">Paneer Wrap <span>⭐ 4.6</span></div>
+                            <p>Soft wrap filled with spicy paneer and crunchy veggies.</p>
+                            <div class="food-bottom">
+                                <span class="price">₹140</span>
+                                <button class="add-btn" data-name="Paneer Wrap" data-price="140">+ Add</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="food-card">
+                        <img src="https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?auto=format&fit=crop&w=700&q=80" alt="Loaded Fries" />
+                        <div class="food-info">
+                            <div class="food-name">Loaded Fries <span>⭐ 4.7</span></div>
+                            <p>Crispy fries topped with cheese and tangy sauce.</p>
+                            <div class="food-bottom">
+                                <span class="price">₹110</span>
+                                <button class="add-btn" data-name="Loaded Fries" data-price="110">+ Add</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="food-card">
+                        <img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=700&q=80" alt="Pasta" />
+                        <div class="food-info">
+                            <div class="food-name">Pasta Italiano <span>⭐ 4.8</span></div>
+                            <p>Rich tomato sauce with herbs and a creamy finish.</p>
+                            <div class="food-bottom">
+                                <span class="price">₹160</span>
+                                <button class="add-btn" data-name="Pasta Italiano" data-price="160">+ Add</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="food-card">
+                        <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=700&q=80" alt="Dessert" />
+                        <div class="food-info">
+                            <div class="food-name">Chocolate Lava Cake <span>⭐ 4.9</span></div>
+                            <p>Warm, gooey, and perfect for a sweet ending.</p>
+                            <div class="food-bottom">
+                                <span class="price">₹130</span>
+                                <button class="add-btn" data-name="Chocolate Lava Cake" data-price="130">+ Add</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="food-card">
+                        <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=700&q=80" alt="Milkshake" />
+                        <div class="food-info">
+                            <div class="food-name">Vanilla Shake <span>⭐ 4.6</span></div>
+                            <p>Creamy vanilla shake with a thick chilled texture.</p>
+                            <div class="food-bottom">
+                                <span class="price">₹100</span>
+                                <button class="add-btn" data-name="Vanilla Shake" data-price="100">+ Add</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="food-card">
+                        <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=700&q=80" alt="Milkshake" />
+                        <div class="food-info">
+                            <div class="food-name">Chocolate Shake <span>⭐ 4.8</span></div>
+                            <p>Rich chocolate blend with whipped cream on top.</p>
+                            <div class="food-bottom">
+                                <span class="price">₹110</span>
+                                <button class="add-btn" data-name="Chocolate Shake" data-price="110">+ Add</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="food-card">
+                        <img src="https://images.unsplash.com/photo-1573804623287-7f50ae1c314d?auto=format&fit=crop&w=700&q=80" alt="Milkshake" />
+                        <div class="food-info">
+                            <div class="food-name">Strawberry Shake <span>⭐ 4.7</span></div>
+                            <p>Sweet strawberries folded into a smooth shake.</p>
+                            <div class="food-bottom">
+                                <span class="price">₹115</span>
+                                <button class="add-btn" data-name="Strawberry Shake" data-price="115">+ Add</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="food-card">
+                        <img src="https://images.unsplash.com/photo-1497534547324-0ebb3f052e88?auto=format&fit=crop&w=700&q=80" alt="Momos" />
+                        <div class="food-info">
+                            <div class="food-name">Steam Momos <span>⭐ 4.7</span></div>
+                            <p>Soft dumplings with spicy chutney and herbs.</p>
+                            <div class="food-bottom">
+                                <span class="price">₹95</span>
+                                <button class="add-btn" data-name="Steam Momos" data-price="95">+ Add</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="food-card">
+                        <img src="https://images.unsplash.com/photo-1529042410759-befb1204b468?auto=format&fit=crop&w=700&q=80" alt="Tandoori" />
+                        <div class="food-info">
+                            <div class="food-name">Tandoori Chicken <span>⭐ 4.8</span></div>
+                            <p>Smoky grilled chicken with charred flavor.</p>
+                            <div class="food-bottom">
+                                <span class="price">₹220</span>
+                                <button class="add-btn" data-name="Tandoori Chicken" data-price="220">+ Add</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="food-card">
+                        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=80" alt="BBQ" />
+                        <div class="food-info">
+                            <div class="food-name">BBQ Wings <span>⭐ 4.7</span></div>
+                            <p>Sticky, sweet, and smoky chicken wings.</p>
+                            <div class="food-bottom">
+                                <span class="price">₹190</span>
+                                <button class="add-btn" data-name="BBQ Wings" data-price="190">+ Add</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="food-card">
+                        <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=700&q=80" alt="Ice Cream" />
+                        <div class="food-info">
+                            <div class="food-name">Ice Cream Sundae <span>⭐ 4.9</span></div>
+                            <p>Cold scoops topped with syrup and crunch.</p>
+                            <div class="food-bottom">
+                                <span class="price">₹120</span>
+                                <button class="add-btn" data-name="Ice Cream Sundae" data-price="120">+ Add</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="food-card">
+                        <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=700&q=80" alt="Mojito" />
+                        <div class="food-info">
+                            <div class="food-name">Mint Mojito <span>⭐ 4.7</span></div>
+                            <p>Cool mint, lime, and fizzy freshness in one glass.</p>
+                            <div class="food-bottom">
+                                <span class="price">₹90</span>
+                                <button class="add-btn" data-name="Mint Mojito" data-price="90">+ Add</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="food-card">
+                        <img src="https://images.unsplash.com/photo-1505253758473-96b7015fcd40?auto=format&fit=crop&w=700&q=80" alt="Juice" />
+                        <div class="food-info">
+                            <div class="food-name">Fresh Orange Juice <span>⭐ 4.6</span></div>
+                            <p>Bright and juicy with a refreshing citrus kick.</p>
+                            <div class="food-bottom">
+                                <span class="price">₹80</span>
+                                <button class="add-btn" data-name="Fresh Orange Juice" data-price="80">+ Add</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="food-card">
+                        <img src="https://images.unsplash.com/photo-1464965911861-746a04bca7a6?auto=format&fit=crop&w=700&q=80" alt="Snack" />
+                        <div class="food-info">
+                            <div class="food-name">Peri Peri Fries <span>⭐ 4.7</span></div>
+                            <p>Spicy crispy fries with a zesty kick.</p>
+                            <div class="food-bottom">
+                                <span class="price">₹105</span>
+                                <button class="add-btn" data-name="Peri Peri Fries" data-price="105">+ Add</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cart-card">
+                <h3>Your Order</h3>
+                <div id="cartItems">
+                    <div class="cart-empty">Your cart is empty. Add delicious items to get started.</div>
+                </div>
+                <div class="cart-total"><span>Total</span><span id="cartTotal">₹0</span></div>
+                <button class="checkout-btn">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const cart = [];
+        const cartItems = document.getElementById('cartItems');
+        const cartTotal = document.getElementById('cartTotal');
+        const cartCount = document.getElementById('cartCount');
+
+        document.querySelectorAll('.add-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                const name = button.getAttribute('data-name');
+                const price = Number(button.getAttribute('data-price'));
+                const existing = cart.find(item => item.name === name);
+
+                if (existing) {
+                    existing.quantity += 1;
+                } else {
+                    cart.push({ name, price, quantity: 1 });
+                }
+
+                updateCart();
+            });
+        });
+
+        function updateCart() {
+            cartItems.innerHTML = '';
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<div class="cart-empty">Your cart is empty. Add delicious items to get started.</div>';
+            } else {
+                const fragment = document.createDocumentFragment();
+
+                cart.forEach(item => {
+                    const row = document.createElement('div');
+                    row.className = 'cart-item';
+                    row.innerHTML = `<span>${item.name} × ${item.quantity}</span><span>₹${item.price * item.quantity}</span>`;
+                    fragment.appendChild(row);
+                });
+
+                cartItems.appendChild(fragment);
+            }
+
+            const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+            cartTotal.textContent = `₹${total}`;
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = `🛒 Cart (${count})`;
+        }
+    </script>
+</body>
+</html>

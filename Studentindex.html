@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0f172a, #4c1d95 45%, #ec4899);
+      color: #fff;
+      min-height: 100vh;
+      padding: 24px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      gap: 20px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.95);
+      color: #1f2937;
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 16px 35px rgba(0,0,0,0.2);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 38px rgba(0,0,0,0.24);
+    }
+
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: -40px auto auto -20px;
+      width: 140px;
+      height: 140px;
+      background: radial-gradient(circle, rgba(236,72,153,0.22), transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      right: -20px;
+      bottom: -20px;
+      width: 120px;
+      height: 120px;
+      background: radial-gradient(circle, rgba(139,92,246,0.22), transparent 70%);
+      pointer-events: none;
+    }
+
+    .profile-main {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .avatar {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #8b5cf6, #ec4899);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 32px;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.16);
+    }
+
+    .name {
+      font-size: 28px;
+      margin: 0;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      color: #6b7280;
+      margin: 4px 0 0;
+    }
+
+    .pill-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .pill {
+      background: #f5eaff;
+      color: #7c3aed;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, #8b5cf6, #ec4899);
+      color: white;
+    }
+
+    .btn-secondary {
+      background: #f3f4f6;
+      color: #374151;
+    }
+
+    .btn:hover {
+      transform: scale(1.03);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .stat-box {
+      background: linear-gradient(145deg, #fdf2f8, #f5eaff);
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .stat-box h3 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      color: #7c3aed;
+    }
+
+    .stat-box p {
+      margin: 0;
+      color: #6b7280;
+      font-size: 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 20px;
+    }
+
+    .section-title {
+      margin: 0 0 12px;
+      font-size: 20px;
+      color: #111827;
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .item {
+      background: #f9fafb;
+      border-left: 4px solid #ec4899;
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .item strong { color: #4c1d95; }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill-tag {
+      background: linear-gradient(90deg, #ede9fe, #fce7f3);
+      color: #6d28d9;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .contact-card {
+      background: linear-gradient(135deg, #4c1d95, #7c3aed);
+      color: white;
+      border-radius: 20px;
+      padding: 18px;
+    }
+
+    .contact-card p { margin: 8px 0; }
+    .contact-card a {
+      color: #ffe4f3;
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    @media (max-width: 800px) {
+      .grid { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 500px) {
+      .stats { grid-template-columns: 1fr; }
+      .hero { align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card hero">
+      <div class="profile-main">
+        <div class="avatar">Az</div>
+        <div>
+          <h1 class="name">Aneez Fathima</h1>
+          <p class="subtitle">4th Year B.Tech CSE Student • Full Stack Developer • Learner</p>
+          <div class="pill-row">
+            <span class="pill">📚 Top Performer</span>
+            <span class="pill">💡 UI/UX Passion</span>
+            <span class="pill">🚀 Web Projects</span>
+          </div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary">Contact Me</button>
+        <button class="btn btn-secondary">Download CV</button>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat-box">
+        <h3>7.2</h3>
+        <p>CGPA</p>
+      </div>
+      <div class="stat-box">
+        <h3>18+</h3>
+        <p>Projects</p>
+      </div>
+      <div class="stat-box">
+        <h3>12</h3>
+        <p>Certifications</p>
+      </div>
+      <div class="stat-box">
+        <h3>96%</h3>
+        <p>Attendance</p>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2 class="section-title">About Me</h2>
+        <div class="list">
+          <div class="item">
+            <strong>Education:</strong> B.Tech in Computer Science and Engineering, 4th Year
+          </div>
+          <div class="item">
+            <strong>Focus:</strong> Full stack development, UI/UX, and problem solving
+          </div>
+          <div class="item">
+            <strong>Goal:</strong> Build beautiful and impactful digital experiences
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">Skills</h2>
+        <div class="skills">
+          <span class="skill-tag">HTML</span>
+          <span class="skill-tag">CSS</span>
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">React</span>
+          <span class="skill-tag">Node.js</span>
+          <span class="skill-tag">Express</span>
+          <span class="skill-tag">MongoDB</span>
+          <span class="skill-tag">Bootstrap</span>
+          <span class="skill-tag">UI Design</span>
+          <span class="skill-tag">Git</span>
+          <span class="skill-tag">Problem Solving</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2 class="section-title">Internships</h2>
+        <div class="list">
+          <div class="item">💼 Aarudhara Innovation Solutions — Artificial Intelligence Intern</div>
+          <div class="item">💼 Cloud Logic Accelerate Innovation — Web Development Intern</div>
+          <div class="item">💼 Nexgen Technology — Python Programming Intern</div>
+        </div>
+      </div>
+
+      <div class="card contact-card">
+        <h2 class="section-title" style="color:white;">Contact & Internships</h2>
+        <p>📧 <a href="mailto:aneez5564@gmail.com">aneez5564@gmail.com</a></p>
+        <p>📍 Cuddalore, India</p>
+        <p>🔗 <a href="https://github.com/aneez-aneez-0b5b74275" target="_blank">GitHub: aneez-aneez-0b5b74275</a></p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

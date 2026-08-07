@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>College Admission Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #e3f2fd, #f8fbff);
+      margin: 0;
+      padding: 0;
+      color: #1f2937;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 30px auto;
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+    }
+
+    h1 {
+      text-align: center;
+      color: #0f4c81;
+      margin-bottom: 10px;
+    }
+
+    p {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #4b5563;
+    }
+
+    form {
+      display: grid;
+      gap: 16px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    label {
+      display: flex;
+      flex-direction: column;
+      font-weight: bold;
+      color: #374151;
+    }
+
+    input, select, textarea {
+      margin-top: 6px;
+      padding: 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    button {
+      padding: 12px 18px;
+      border: none;
+      border-radius: 8px;
+      background: #0f4c81;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background: #0b3a63;
+    }
+
+    @media (max-width: 600px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>College Admission Application Form</h1>
+    <p>Please complete the form below to apply for admission.</p>
+
+    <form>
+      <div class="grid">
+        <label>
+          Full Name
+          <input type="text" name="fullname" placeholder="Enter your full name" required />
+        </label>
+        <label>
+          Email Address
+          <input type="email" name="email" placeholder="Enter your email" required />
+        </label>
+      </div>
+
+      <div class="grid">
+        <label>
+          Phone Number
+          <input type="tel" name="phone" placeholder="Enter your phone number" required />
+        </label>
+        <label>
+          Date of Birth
+          <input type="date" name="dob" required />
+        </label>
+      </div>
+
+      <div class="grid">
+        <label>
+          Gender
+          <select name="gender" required>
+            <option value="">Select</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label>
+          Program Applying For
+          <select name="program" required>
+            <option value="">Select</option>
+            <option>Computer Science</option>
+            <option>Business Administration</option>
+            <option>Engineering</option>
+            <option>Arts & Design</option>
+          </select>
+        </label>
+      </div>
+
+      <label>
+        Address
+        <textarea name="address" placeholder="Enter your permanent address"></textarea>
+      </label>
+
+      <div class="grid">
+        <label>
+          Previous School
+          <input type="text" name="school" placeholder="Name of your last school" required />
+        </label>
+        <label>
+          Marks/Grade
+          <input type="text" name="marks" placeholder="e.g. 88%" required />
+        </label>
+      </div>
+
+      <label>
+        Additional Information
+        <textarea name="info" placeholder="Tell us why you want to join this college"></textarea>
+      </label>
+
+      <button type="submit">Submit Application</button>
+    </form>
+  </div>
+</body>
+</html>
